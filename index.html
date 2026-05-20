@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanomkai — Portfolio</title>
+
+  <!-- ===================================================
+    FONT: โหลด Tabler Icons (ไอคอนต่างๆ เช่น mail, github)
+    ถ้าไม่มีอินเทอร์เน็ตจะไม่แสดงไอคอน แต่ข้อความยังใช้ได้
+  =================================================== -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <style>
+    /* ===================================================
+      RESET: ล้างค่า margin/padding เริ่มต้นของ browser
+      box-sizing: border-box ทำให้ padding ไม่ทำให้กล่องใหญ่เกิน
+    =================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===================================================
+      CSS VARIABLES: ตัวแปรสีและค่าต่างๆ
+      เปลี่ยนสีทั้งเว็บได้จากที่นี่ที่เดียว!
+
+      --blue       = สีน้ำเงินหลัก (ปุ่ม, ลิงก์, หัวข้อ)
+      --pink       = สีชมพู accent (tag บางส่วน, ปุ่มติดต่อ)
+      --bg         = สีพื้นหลังเว็บ
+      --card       = สีพื้นหลัง card/กล่อง
+      --text       = สีตัวหนังสือหลัก
+      --muted      = สีตัวหนังสือรอง (คำอธิบาย, subtitle)
+      --border     = สีขอบกล่องต่างๆ
+    =================================================== */
+    :root {
+      --bg: #F4F7FE;
+      --card: #FFFFFF;
+      --blue: #2B5CE6;
+      --blue-light: #EEF2FF;
+      --pink: #E8558A;
+      --pink-light: #FFF0F5;
+      --text: #1A2340;
+      --muted: #6B7A9E;
+      --border: rgba(43, 92, 230, 0.12);
+    }
+
+    /* ===================================================
+      DARK MODE: ถ้า OS ของผู้ใช้เป็น dark mode
+      สีจะเปลี่ยนอัตโนมัติ ไม่ต้องทำอะไรเพิ่ม
+    =================================================== */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F1628;
+        --card: #171F38;
+        --blue: #6B8EF5;
+        --blue-light: #1A2340;
+        --pink: #F2779F;
+        --pink-light: #2A1525;
+        --text: #E8EEFF;
+        --muted: #8A97C0;
+        --border: rgba(107, 142, 245, 0.15);
+      }
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Segoe UI', Tahoma, sans-serif; /* เปลี่ยน font ที่นี่ */
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+
+    /* ===================================================
+      NAVBAR: แถบเมนูด้านบน ติดอยู่ตลอดเวลา (sticky)
+      - nav-logo = ชื่อเว็บด้านซ้าย (gradient น้ำเงิน→ชมพู)
+      - nav-links = ลิงก์เมนูด้านขวา
+    =================================================== */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: var(--card);
+      border-bottom: 0.5px solid var(--border);
+      position: sticky;   /* ติดด้านบนตลอดเมื่อ scroll */
+      top: 0;
+      z-index: 10;        /* อยู่เหนือ element อื่น */
+    }
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 500;
+      /* Gradient text น้ำเงิน → ชมพู */
+      background: linear-gradient(90deg, var(--blue), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+
+    /* ===================================================
+      HERO SECTION: ส่วนแนะนำตัวหน้าแรก
+      - hero-avatar = รูปโปรไฟล์วงกลม
+      - hero-text   = ชื่อ + คำอธิบาย + tag + ปุ่ม
+    =================================================== */
+    .hero {
+      padding: 64px 40px 52px;
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 44px;
+    }
+    .hero-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;     /* ทำให้เป็นวงกลม */
+      flex-shrink: 0;
+      overflow: hidden;
+      /* วงแหวนรอบรูป */
+      box-shadow: 0 0 0 4px var(--blue-light), 0 0 0 6px var(--border);
+    }
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;  /* รูปไม่บิดเบี้ยว */
+    }
+    .hero-text h1 {
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .hero-text h1 .hi {
+      color: var(--muted);    /* "สวัสดี ผม" สีเทา */
+      font-weight: 400;
+    }
+    .hero-text h1 .name {
+      color: var(--blue);     /* ชื่อสีน้ำเงิน — แก้ชื่อใน HTML ด้านล่าง */
+    }
+    .bio {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 460px;
+      margin-bottom: 16px;
+    }
+
+    /* Tag แสดงทักษะ */
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: var(--blue-light);
+      color: var(--blue);
+      border: 0.5px solid rgba(43, 92, 230, 0.2);
+    }
+    .tag.pink {
+      background: var(--pink-light);
+      color: var(--pink);
+      border-color: rgba(232, 85, 138, 0.2);
+    }
+
+    /* ปุ่มในส่วน Hero */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-primary {
+      padding: 10px 22px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-outline {
+      padding: 10px 22px;
+      background: transparent;
+      color: var(--pink);
+      border: 1px solid var(--pink);
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: var(--pink-light); }
+
+
+    /* ===================================================
+      SECTION WRAPPER: กรอบทั่วไปของแต่ละส่วน
+      max-width: 900px ทำให้เนื้อหาไม่กว้างเกินไป
+    =================================================== */
+    .section {
+      padding: 48px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 500;
+    }
+    /* Badge เล็กๆ ข้างหัวข้อ เช่น "6 repos" */
+    .pill {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--blue), var(--pink));
+      color: #fff;
+    }
+
+
+    /* ===================================================
+      PROJECT CARDS: กริด card ผลงาน
+      auto-fit + minmax ทำให้ responsive อัตโนมัติ
+      - 3 คอลัมน์ถ้าจอกว้าง
+      - 2 หรือ 1 คอลัมน์ถ้าจอแคบ
+    =================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      text-decoration: none;  /* เพราะ card เป็น <a> tag */
+      color: inherit;
+      display: block;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);  /* ลอยขึ้นเมื่อ hover */
+      border-color: var(--blue);
+    }
+    .project-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    /* ไอคอนสี่เหลี่ยมมนในแต่ละ card — เปลี่ยนสีพื้นหลังได้ที่ .ic1-.ic6 */
+    .project-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .ic1 { background: var(--blue-light); }
+    .ic2 { background: var(--pink-light); }
+    .ic3 { background: #F0FDF4; }
+    .ic4 { background: #FFFBEB; }
+    .ic5 { background: #F5F0FF; }
+    .ic6 { background: #F0F9FF; }
+
+    .project-card h3 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .project-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    /* Tag เทคโนโลยีในแต่ละ card */
+    .ptag-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .ptag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+    .ptag.p {
+      background: var(--pink-light);
+      color: var(--pink);
+    }
+    /* ลิงก์ GitHub เล็กๆ ด้านล่าง card */
+    .gh-link {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 10px;
+    }
+
+
+    /* ===================================================
+      ABOUT SECTION: ส่วนแนะนำตัวละเอียด
+      - รูปซ้าย + ข้อความขวา (grid 2 คอลัมน์)
+    =================================================== */
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+    .about-photo {
+      width: 150px;
+      height: 190px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 0.5px solid var(--border);
+    }
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .about-content h3 {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .about-content p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .skill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+
+    /* ===================================================
+      CONTACT SECTION: ส่วนติดต่อ
+      - ซ้าย: ข้อมูลติดต่อ (email, github)
+      - ขวา: ฟอร์มส่งข้อความ
+      
+      หมายเหตุ: ฟอร์มนี้ยังไม่ได้เชื่อมกับ server
+      ถ้าอยากให้ส่งอีเมลจริงให้ใช้ Formspree หรือ EmailJS
+    =================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 20px;
+    }
+    .contact-info {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .contact-info h3 {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .contact-info p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .clink {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .clink:hover { color: var(--blue); }
+    .clink i { font-size: 16px; color: var(--blue); }
+    .clink i.pk { color: var(--pink); }
+
+    /* ฟอร์ม */
+    .contact-form {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      padding: 10px 14px;
+      border: 0.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 14px;
+      color: var(--text);
+      font-family: inherit;
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--blue);  /* ขอบเปลี่ยนสีเมื่อ focus */
+    }
+    .contact-form textarea { height: 90px; }
+    .contact-form button {
+      padding: 10px 22px;
+      background: linear-gradient(90deg, var(--blue), var(--pink));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      align-self: flex-start;
+      transition: opacity 0.2s;
+    }
+    .contact-form button:hover { opacity: 0.85; }
+
+
+    /* ===================================================
+      FOOTER: ส่วนท้ายเว็บ
+    =================================================== */
+    footer {
+      text-align: center;
+      padding: 28px 40px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 0.5px solid var(--border);
+      margin-top: 16px;
+    }
+    footer .heart {
+      background: linear-gradient(90deg, var(--blue), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+
+    /* ===================================================
+      RESPONSIVE: ปรับเลย์เอาต์สำหรับหน้าจอมือถือ
+      ถ้าจอแคบกว่า 600px จะเปลี่ยนเป็นแนวตั้ง
+    =================================================== */
+    @media (max-width: 600px) {
+      .nav { padding: 14px 20px; }
+      .nav-links { gap: 14px; }
+      .hero { flex-direction: column; padding: 40px 20px; gap: 24px; }
+      .section { padding: 36px 20px; }
+      .about-wrap { grid-template-columns: 1fr; }
+      .about-photo { width: 100%; height: 200px; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================
+    NAVBAR
+    href="#projects" ฯลฯ คือ anchor link ไปยัง id ของ section
+    onclick ใช้ scroll แบบ smooth แทน jump
+  =================================================== -->
+  <nav class="nav">
+    <div class="nav-logo">Kanomkai</div>
+    <div class="nav-links">
+      <a onclick="scrollTo({top:0,behavior:'smooth'})">หน้าแรก</a>
+      <a onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">ผลงาน</a>
+      <a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">เกี่ยวกับฉัน</a>
+      <a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">ติดต่อ</a>
+    </div>
+  </nav>
+
+
+  <!-- ===================================================
+    HERO SECTION
+    แก้ไขได้:
+    - src="..." รูปโปรไฟล์ (ใส่ลิงก์รูปหรือ path ไฟล์)
+    - .name = ชื่อของคุณ
+    - .bio   = คำอธิบายตัวเอง
+    - .tag   = ทักษะที่อยากโชว์
+  =================================================== -->
+  <div class="hero">
+    <div class="hero-avatar">
+      <img src="https://avatars.githubusercontent.com/u/109064820?v=4" alt="Kanomkai" />
+    </div>
+    <div class="hero-text">
+      <h1>
+        <span class="hi">สวัสดีครับ ผม </span>
+        <span class="name">Kanomkai</span> 👋
+      </h1>
+      <p class="bio">
+        What up it me a little Junior Dev ❤️ — นักพัฒนามือใหม่ที่กำลังเติบโต
+        ชอบเขียนโค้ดและสร้างสิ่งต่างๆ ขึ้นมาเอง
+      </p>
+      <div class="tag-row">
+        <!-- เพิ่ม/ลด tag ได้ตามใจ class="tag" = น้ำเงิน, class="tag pink" = ชมพู -->
+        <span class="tag">Junior Developer</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag pink">Python</span>
+        <span class="tag pink">HTML/CSS</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+          ดูผลงาน
+        </button>
+        <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          ติดต่อฉัน
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================
+    PROJECTS SECTION
+    แต่ละ .project-card คือโปรเจกต์ 1 อัน
+    - href="..."  = ลิงก์ GitHub repo
+    - .ic1-.ic6   = สีไอคอน (แก้ใน CSS ได้)
+    - emoji       = ไอคอนประจำโปรเจกต์ เปลี่ยนได้เลย
+    - <p>         = คำอธิบายโปรเจกต์
+    - .ptag       = เทคโนโลยีที่ใช้ (น้ำเงิน), .ptag.p = ชมพู
+
+    เพิ่มโปรเจกต์ = copy block .project-card แล้ววางต่อ
+    ลบโปรเจกต์  = ลบ block .project-card ออก
+  =================================================== -->
+  <div class="section" id="projects">
+    <div class="section-head">
+      <span class="section-title">ผลงาน</span>
+      <span class="pill">6 repos</span>  <!-- แก้ตัวเลขตามจำนวน repo จริง -->
+    </div>
+    <div class="projects-grid">
+
+      <a class="project-card" href="https://github.com/Kanomkai/Hello-World" target="_blank">
+        <div class="project-top">
+          <div class="project-icon ic1">🌐</div>
+          <h3>Hello-World</h3>
+        </div>
+        <p>โปรเจกต์แรก เริ่มต้นการเดินทางของ dev</p>
+        <div class="ptag-row">
+          <span class="ptag">HTML</span>
+        </div>
+        <div class="gh-link">
+          <i class="ti ti-brand-github"></i> github.com/Kanomkai
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Kanomkai/Cat-Lap3" target="_blank">
+        <div class="project-top">
+          <div class="project-icon ic2">🐱</div>
+          <h3>Cat-Lap3</h3>
+        </div>
+        <p>โปรเจกต์ Cat-Lap3 งานฝึกหัด</p>
+        <div class="ptag-row">
+          <span class="ptag p">Project</span>
+        </div>
+        <div class="gh-link">
+          <i class="ti ti-brand-github"></i> github.com/Kanomkai
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Kanomkai/bsem-backend" target="_blank">
+        <div class="project-top">
+          <div class="project-icon ic3">⚙️</div>
+          <h3>bsem-backend</h3>
+        </div>
+        <p>ระบบ backend API พัฒนาด้วย JavaScript</p>
+        <div class="ptag-row">
+          <span class="ptag">JavaScript</span>
+          <span class="ptag">Backend</span>
+        </div>
+        <div class="gh-link">
+          <i class="ti ti-brand-github"></i> github.com/Kanomkai
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Kanomkai/expense-backend" target="_blank">
+        <div class="project-top">
+          <div class="project-icon ic4">💰</div>
+          <h3>expense-backend</h3>
+        </div>
+        <p>Backend ระบบจัดการค่าใช้จ่าย</p>
+        <div class="ptag-row">
+          <span class="ptag">JavaScript</span>
+          <span class="ptag p">API</span>
+        </div>
+        <div class="gh-link">
+          <i class="ti ti-brand-github"></i> github.com/Kanomkai
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Kanomkai/expense-fontend" target="_blank">
+        <div class="project-top">
+          <div class="project-icon ic5">💸</div>
+          <h3>expense-frontend</h3>
+        </div>
+        <p>Frontend ระบบจัดการค่าใช้จ่าย คู่กับ expense-backend</p>
+        <div class="ptag-row">
+          <span class="ptag">JavaScript</span>
+          <span class="ptag p">Frontend</span>
+        </div>
+        <div class="gh-link">
+          <i class="ti ti-brand-github"></i> github.com/Kanomkai
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Kanomkai/log-management-intern" target="_blank">
+        <div class="project-top">
+          <div class="project-icon ic6">📋</div>
+          <h3>log-management-intern</h3>
+        </div>
+        <p>ระบบจัดการ log งานช่วง intern พัฒนาด้วย Python</p>
+        <div class="ptag-row">
+          <span class="ptag p">Python</span>
+          <span class="ptag">Management</span>
+        </div>
+        <div class="gh-link">
+          <i class="ti ti-brand-github"></i> github.com/Kanomkai
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+
+  <!-- ===================================================
+    ABOUT SECTION
+    แก้ไขได้:
+    - src รูปภาพ (ใส่รูปตัวเองได้)
+    - h3 = ชื่อ + คำโปรย
+    - p  = เรื่องราวของคุณ (เขียนได้หลาย <p>)
+    - .skill-row = ทักษะ เพิ่ม/ลด <span class="tag"> ได้เลย
+  =================================================== -->
+  <div class="section" id="about">
+    <div class="section-head">
+      <span class="section-title">เกี่ยวกับฉัน</span>
+    </div>
+    <div class="about-wrap">
+      <div class="about-photo">
+        <img src="https://avatars.githubusercontent.com/u/109064820?v=4" alt="Kanomkai" />
+      </div>
+      <div class="about-content">
+        <h3>Kanomkai — Junior Dev ที่กำลังเติบโต 🌱</h3>
+        <p>
+          What up it me a little Junior Dev ❤️ — เริ่มต้นเส้นทาง developer
+          ด้วยความสนุก ชอบเรียนรู้สิ่งใหม่ และลงมือสร้างโปรเจกต์จริงเพื่อพัฒนาตัวเอง
+        </p>
+        <p>
+          มีประสบการณ์ทำงาน intern และพัฒนาระบบ backend + frontend
+          ด้วย JavaScript และ Python
+        </p>
+        <div class="skill-row">
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML/CSS</span>
+          <span class="tag pink">Python</span>
+          <span class="tag">Node.js</span>
+          <span class="tag pink">Backend</span>
+          <span class="tag">Frontend</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================
+    CONTACT SECTION
+    แก้ไขได้:
+    - href="mailto:..." = เปลี่ยนเป็นอีเมลจริง
+    - href GitHub      = ลิงก์ profile
+    
+    ฟอร์ม: ถ้าอยากให้ส่งอีเมลได้จริง ใช้ Formspree ฟรี
+    1. สมัคร formspree.io
+    2. เปลี่ยน <form action="https://formspree.io/f/YOUR_ID" method="POST">
+    3. เปลี่ยน <button type="submit"> แทน onclick
+  =================================================== -->
+  <div class="section" id="contact">
+    <div class="section-head">
+      <span class="section-title">ติดต่อ</span>
+    </div>
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h3>คุยกันได้เลย 💬</h3>
+        <p>ไม่ว่าจะเป็นโปรเจกต์ ความร่วมมือ หรือแค่อยากพูดคุย ยินดีเสมอ</p>
+        <a class="clink" href="https://github.com/Kanomkai" target="_blank">
+          <i class="ti ti-brand-github"></i>
+          github.com/Kanomkai
+        </a>
+        <!-- แก้ your@email.com เป็นอีเมลจริง -->
+        <a class="clink" href="mailto:your@email.com">
+          <i class="ti ti-mail pk"></i>
+          your@email.com
+        </a>
+      </div>
+
+      <div class="contact-form">
+        <input type="text" placeholder="ชื่อของคุณ" />
+        <input type="email" placeholder="อีเมล" />
+        <textarea placeholder="ข้อความ..."></textarea>
+        <!-- ปุ่มนี้ยังไม่ได้เชื่อมกับ backend — ดูหมายเหตุข้างบน -->
+        <button onclick="alert('ขอบคุณ! จะติดต่อกลับเร็วๆ นี้ 😊')">
+          ส่งข้อความ →
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===================================================
+    FOOTER: แก้ชื่อและปีได้
+  =================================================== -->
+  <footer>
+    made with <span class="heart">♥</span> by Kanomkai · 2025
+  </footer>
+
+</body>
+</html>
